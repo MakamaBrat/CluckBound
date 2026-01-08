@@ -7,12 +7,10 @@ public class DistanceCounter : MonoBehaviour
     public TMP_Text distanceText2;
 
     [Header("Settings")]
-    public float metersPerSecond = 1f; // сколько метров в секунду
+    public float metersPerSecond = 1f;
 
     private float distance;
     private bool isRunning;
-
-    private const string BEST_KEY = "BEST_DISTANCE";
 
     void OnEnable()
     {
@@ -31,22 +29,18 @@ public class DistanceCounter : MonoBehaviour
 
     void UpdateText()
     {
-        distanceText.text = Mathf.FloorToInt(distance) + " points";
-        distanceText2.text = Mathf.FloorToInt(distance) + " points";
+        int d = Mathf.FloorToInt(distance);
+        distanceText.text = d.ToString();
+        distanceText2.text = d.ToString();
     }
 
-    // 🔴 Вызывать при стопе / конце игры
-    public void StopAndSaveBest()
+    public void Stop()
     {
         isRunning = false;
+    }
 
-        int current = Mathf.FloorToInt(distance);
-        int best = PlayerPrefs.GetInt(BEST_KEY, 0);
-
-        if (current > best)
-        {
-            PlayerPrefs.SetInt(BEST_KEY, current);
-            PlayerPrefs.Save();
-        }
+    public int GetDistance()
+    {
+        return Mathf.FloorToInt(distance);
     }
 }
